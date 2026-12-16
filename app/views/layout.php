@@ -1,10 +1,8 @@
 <?php
-// Charge automatiquement tous les CSS et JS présents dans public/assets
 $racine = __DIR__ . '/../../public';
 $css = glob($racine . '/assets/css/*.css');
 $js  = glob($racine . '/assets/js/*.js');
 
-// Ordre des JS : jQuery d'abord, puis popper, bootstrap, les autres, custom.js en dernier
 usort($js, function ($a, $b) {
     $score = function ($f) {
         $n = basename($f);

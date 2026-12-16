@@ -1,16 +1,23 @@
 <?php
-function liste_categories(){
+function liste_categories()
+{
     $chemin = __DIR__ . '/../../data/shop.db';
-    $pdo=new PDO('sqlite:' . $chemin);
+    $pdo = new PDO('sqlite:' . $chemin);
 
-    $resultat=$pdo->query('SELECT * FROM categorie');
-    $res = $resultat->fetchAll();
-    return $res;
-    
+    $resultat = $pdo->query('SELECT * FROM categorie');
+
+    $categories = $resultat->fetchAll();
+
+    return $categories;
 }
 
-function page($vue){
-    $categ=liste_categories();
-    $contenu= __DIR__ . '/../views/' . $vue . '.php';
-    include __DIR__ . '/../views/layout.php';
+function page($vue, $donnees = [])
+{
+    $categories = liste_categories();
+
+    Flight::render('partials/header', ['categories' => $categories], 'header');
+    Flight::render('partials/footer', [], 'footer');
+    Flight::render($vue, $donnees, 'contenu');
+
+    Flight::render('layout', ['titre' => 'Hexashop']);
 }
